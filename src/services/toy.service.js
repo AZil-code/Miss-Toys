@@ -77,5 +77,6 @@ async function _createToys() {
             inStock: true,
          },
       ];
+      utilService.saveToStorage(TOY_KEY, toys);
    }
 }

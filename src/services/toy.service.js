@@ -66,7 +66,7 @@ function getFilterFromSearchParams(searchParams) {
 
 async function _createToys() {
    let toys = utilService.loadFromStorage(TOY_KEY);
-   if (!toys || toys.length) {
+   if (!toys || !toys.length) {
       toys = [
          {
             _id: utilService.makeId(),

@@ -7,6 +7,8 @@
 /* Cmps */
 /* @import 'App.css'; */
 @import './cmps/app-header.css';
+@import './cmps/toy-list.css';
+@import './cmps/toy-preview.css';
 
 .bottom-div {
    height: 0px;

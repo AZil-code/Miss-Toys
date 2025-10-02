@@ -3,7 +3,7 @@ import { utilService } from './util.service.js';
 
 const TOY_KEY = 'toyDB';
 
-const labels = ['On wheels', 'Box game', 'Art', 'Baby', 'Doll', 'Puzzle', 'Outdoor', 'Battery Powered'];
+export const labels = ['On wheels', 'Box game', 'Art', 'Baby', 'Doll', 'Puzzle', 'Outdoor', 'Battery Powered'];
 
 //  {
 //     _id: 't101',
@@ -19,7 +19,7 @@ export const toyService = {
    get,
    remove,
    save,
-   // getEmptyToy,
+   getDefaultToy,
    getFilterFromSearchParams,
 };
 
@@ -48,11 +48,22 @@ async function remove(toyId) {
 }
 
 async function save(toy) {
-   return await (toy._id ? storageService.put(TOY_KEY, toy) : storageService.post(TOY_KEY, toy));
+   return await (toy._id
+      ? storageService.put(TOY_KEY, toy)
+      : storageService.post(TOY_KEY, { ...toy, createdAt: Date.now() }));
 }
 
 function getDefaultFilter() {
    return {};
+}
+
+function getDefaultToy() {
+   return {
+      name: '',
+      price: 0,
+      labels: [],
+      inStock: true,
+   };
 }
 
 function getFilterFromSearchParams(searchParams) {

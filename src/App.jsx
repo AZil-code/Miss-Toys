@@ -7,6 +7,7 @@ import { AppHeader } from './cmps/AppHeader';
 import { ToyIndex } from './pages/ToyIndex';
 import { loadToys } from './store/actions/toy.actions';
 import { useSelector } from 'react-redux';
+import { ToyEdit } from './pages/ToyEdit';
 
 function App() {
    const [count, setCount] = useState(0);
@@ -22,6 +23,7 @@ function App() {
          <Routes>
             <Route path="/" element={<Home count={count} setCount={setCount} />} />
             <Route path="/toy" element={<ToyIndex />} />
+            <Route path="/toy/edit/:toyId?" element={<ToyEdit />} />
          </Routes>
       </Router>
    );

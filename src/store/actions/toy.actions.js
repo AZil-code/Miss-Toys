@@ -2,8 +2,8 @@ import { toyService } from '../../services/toy.service';
 import { REMOVE_TOY, SET_FILTER, SET_TOYS, UNDO_CHANGES } from '../reducers/toy.reducer';
 import { store } from '../store';
 
-export async function loadToys(filterBy = {}) {
-   // get filter by
+export async function loadToys() {
+   const filterBy = store.getState().toyModule.filterBy;
    try {
       const toys = await toyService.query(filterBy);
       store.dispatch({ type: SET_TOYS, toys });

@@ -20,7 +20,9 @@ export const toyService = {
    remove,
    save,
    getDefaultToy,
+   getDefaultFilter,
    getFilterFromSearchParams,
+   getDefaultSort,
 };
 
 _createToys();
@@ -28,10 +30,14 @@ _createToys();
 async function query(filterBy = {}) {
    try {
       let toys = await storageService.query(TOY_KEY);
-      if (filterBy.txt) {
-         const regex = new RegExp(filterBy.txt, 'i');
+      if (filterBy.name) {
+         const regex = new RegExp(filterBy.name, 'i');
          toys = toys.filter((toy) => regex.test(toy.name));
       }
+      if (filterBy.maxPrice) toys = toys.filter((toy) => toy.price <= filterBy.maxPrice);
+      if (filterBy.labels.length > 0)
+         toys = toys.filter((toy) => filterBy.labels.every((label) => toy.labels.includes(label)));
+      if (filterBy.inStock !== undefined) toys = toys.filter((toy) => toy.inStock === filterBy.inStock);
       return toys;
    } catch (error) {
       console.error(error);
@@ -54,7 +60,13 @@ async function save(toy) {
 }
 
 function getDefaultFilter() {
-   return {};
+   return {
+      name: '',
+      // minPrice: 0,
+      maxPrice: '',
+      labels: [],
+      inStock: undefined,
+   };
 }
 
 function getDefaultToy() {
@@ -66,11 +78,22 @@ function getDefaultToy() {
    };
 }
 
+function getDefaultSort() {
+   return { field: 'createdAt', isDesc: true };
+}
+
+// Need to add support for arrays in seach pramams -> labels=Art&labels=Box%20game...
 function getFilterFromSearchParams(searchParams) {
    const defaultFilter = getDefaultFilter();
    const filterBy = {};
    for (const key in defaultFilter) {
-      filterBy[key] = searchParams.get(key) || '';
+      const param = searchParams.get(key);
+      if (['number', 'string'].includes(typeof defaultFilter[key])) filterBy[key] = param || '';
+      else if (Array.isArray(defaultFilter[key])) filterBy[key] = param ? searchParams.getAll(key) : [];
+      // inStock - boolean
+      else if (defaultFilter[key] === undefined) {
+         filterBy[key] = !param && param !== 'false' && param !== 'true' ? undefined : param === 'true' ? true : false;
+      }
    }
    return filterBy;
 }

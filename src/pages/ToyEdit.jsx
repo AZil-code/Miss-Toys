@@ -10,8 +10,6 @@ export function ToyEdit() {
    const navigate = useNavigate();
    const [toyToEdit, setToyToEdit] = useState(toyService.getDefaultToy());
 
-   console.log(toyToEdit);
-
    useEffect(() => {
       if (toyId) loadToy();
    }, []);
@@ -28,8 +26,6 @@ export function ToyEdit() {
 
    function handleChange({ target }) {
       let { name: field, value, type } = target;
-      //   console.log(target.type);
-
       switch (type) {
          case 'number':
          case 'range':

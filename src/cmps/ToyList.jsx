@@ -8,10 +8,18 @@ export function ToyList({ toys, sortBy }) {
    const [toyList, setToyList] = useState(toys);
 
    useEffect(() => {
+      reloadToys();
+   }, [toys]);
+
+   useEffect(() => {
       sortToys();
    }, [sortBy]);
 
-   async function removeToy(toyId) {
+   function reloadToys() {
+      setToyList([...toys]);
+   }
+
+   async function onRemoveToy(toyId) {
       try {
          await removeToyOptimistic(toyId);
       } catch (error) {
@@ -40,7 +48,7 @@ export function ToyList({ toys, sortBy }) {
             <li className="toy-card" key={toy._id}>
                <ToyPreview toy={toy} />
                <section className="toy-actions">
-                  <button onClick={() => removeToy(toy._id)}>Remove</button>
+                  <button onClick={() => onRemoveToy(toy._id)}>Remove</button>
                   <Link to={`/toy/edit/${toy._id}`}>
                      <button>Edit</button>
                   </Link>

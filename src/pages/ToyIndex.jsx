@@ -18,8 +18,8 @@ export function ToyIndex() {
    }, []);
 
    useEffect(() => {
-      loadToys();
       setSearchParams(getExistingProperties(filterBy));
+      loadToys();
    }, [filterBy]);
 
    function onSetFilterBy(newFilter) {

@@ -10,6 +10,7 @@
 @import './cmps/toy-list.css';
 @import './cmps/toy-preview.css';
 @import './cmps/user-msg.css';
+@import './cmps/toy-filter.css';
 
 .bottom-div {
    height: 0px;

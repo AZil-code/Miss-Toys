@@ -1,0 +1,4 @@
+.toy-filter .icon.asc {
+   transform: rotate(180deg);
+   transform-origin: center;
+}

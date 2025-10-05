@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 // import './App.css'
 import './assets/css/index.css';
@@ -11,8 +11,6 @@ import { ToyDetails } from './pages/ToyDetails';
 import { UserMsg } from './cmps/UserMsg';
 
 function App() {
-   const [count, setCount] = useState(0);
-
    useEffect(() => {
       loadToys();
    }, []);
@@ -22,7 +20,7 @@ function App() {
          <AppHeader />
          <main>
             <Routes>
-               <Route path="/" element={<Home count={count} setCount={setCount} />} />
+               <Route path="/" element={<Home />} />
                <Route path="/toy" element={<ToyIndex />} />
                <Route path="/toy/edit/:toyId?" element={<ToyEdit />} />
                <Route path="/toy/:toyId" element={<ToyDetails />} />

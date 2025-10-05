@@ -1,7 +1,8 @@
+import { useEffect, useRef, useState } from 'react';
 import { labels, toyService } from '../services/toy.service';
 import { debounce, handleMutliSelectChange } from '../services/util.service';
 import { showSuccessMsg } from '../services/event-bus.service';
-import { useEffect, useRef, useState } from 'react';
+import downArrow from '../assets/down-arrow.svg';
 
 export function ToyFilter({ filterBy, onSetFilterBy, onSortBy, sortBy }) {
    const [filterToEdit, setFilterToEdit] = useState(filterBy);
@@ -45,8 +46,13 @@ export function ToyFilter({ filterBy, onSetFilterBy, onSortBy, sortBy }) {
 
    function onSort({ target }) {
       let { name: field, value, checked, type } = target;
-      value = type === 'checkbox' ? checked : value;
+      value = type === 'checkbox' ? checked : value; // When using checkbox for asc/desc
       onSortBy({ [field]: value });
+   }
+
+   function onSortOrder(ev) {
+      ev.preventDefault();
+      onSortBy({ isDesc: !sortBy.isDesc });
    }
 
    return (
@@ -111,12 +117,20 @@ export function ToyFilter({ filterBy, onSetFilterBy, onSortBy, sortBy }) {
          <form className="sort-by-from">
             <label htmlFor="field">Sort By</label>
             <select onChange={onSort} name="field" id="field" value={sortBy.field}>
+               <option value="">--</option>
                <option value="name">Name</option>
                <option value="price">Price</option>
                <option value="createdAt">Created Date</option>
             </select>
             <label htmlFor="isDesc">Descending?</label>
-            <input type="checkbox" name="isDesc" onChange={onSort} checked={sortBy.isDesc} />
+            {/* <input type="checkbox" name="isDesc" onChange={onSort} checked={sortBy.isDesc} /> */}
+            <button onClick={onSortOrder}>
+               <img
+                  src={downArrow}
+                  className={`icon ${sortBy.isDesc ? '' : 'asc'}`}
+                  alt={sortBy.isDesc ? 'Descending' : 'Ascending'}
+               />
+            </button>
          </form>
          <button onClick={resetFilter}>Reset</button>
       </section>

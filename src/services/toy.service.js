@@ -79,7 +79,7 @@ function getDefaultToy() {
 }
 
 function getDefaultSort() {
-   return { field: 'createdAt', isDesc: true };
+   return { field: '', isDesc: true };
 }
 
 // Need to add support for arrays in seach pramams -> labels=Art&labels=Box%20game...

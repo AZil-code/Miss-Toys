@@ -10,7 +10,7 @@ export function AppHeader() {
             {/* <button onClick={() => navigate(-1)}>Back</button> */}
             <nav>
                <NavLink to="/">Home</NavLink>
-               <NavLink to="/about">About</NavLink>
+               {/* <NavLink to="/about">About</NavLink> */}
                <NavLink to="/toy">Toys</NavLink>
             </nav>
          </section>

@@ -6,3 +6,18 @@
    list-style-type: none;
    margin-left: 10px;
 }
+
+.toy-list li {
+   background-color: gray;
+   border-radius: 5%;
+}
+
+.toy-list .toy-actions {
+   display: flex;
+   align-items: center;
+   justify-content: flex-start;
+   flex-basis: 25%;
+   gap: 5px;
+   padding: 10px;
+   transition: transform 0.2s;
+}

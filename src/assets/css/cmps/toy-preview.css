@@ -8,6 +8,7 @@
    overflow: hidden;
    border-radius: 5px;
    cursor: pointer;
+   margin: 10px;
 }
 
 /* .toy-preview .info {

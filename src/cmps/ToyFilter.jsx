@@ -58,7 +58,7 @@ export function ToyFilter({ filterBy, onSetFilterBy, onSortBy, sortBy }) {
    return (
       <section className="toy-filter">
          <h3>Filter</h3>
-         <form className="toy-filter-form">
+         <form className="filter-fields">
             <label htmlFor="name">Name</label>
             <input
                onChange={handleChange}
@@ -124,7 +124,7 @@ export function ToyFilter({ filterBy, onSetFilterBy, onSortBy, sortBy }) {
             </select>
             <label htmlFor="isDesc">Descending?</label>
             {/* <input type="checkbox" name="isDesc" onChange={onSort} checked={sortBy.isDesc} /> */}
-            <button onClick={onSortOrder}>
+            <button onClick={onSortOrder} disabled={sortBy.field ? false : true} className="simple-button">
                <img
                   src={downArrow}
                   className={`icon ${sortBy.isDesc ? '' : 'asc'}`}

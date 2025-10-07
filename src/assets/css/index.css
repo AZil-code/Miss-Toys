@@ -3,6 +3,7 @@
 @import './basics/layout.css';
 @import './basics/helpers.css';
 @import './basics/animations.css';
+@import './basics/vars.css';
 
 /* Cmps */
 /* @import 'App.css'; */

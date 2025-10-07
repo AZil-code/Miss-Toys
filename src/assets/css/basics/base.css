@@ -52,6 +52,10 @@ button {
    }
 }
 
+button:disabled {
+   cursor: not-allowed;
+}
+
 input {
    font-family: inherit;
    text-align: inherit;
